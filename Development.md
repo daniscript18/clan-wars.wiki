@@ -19,6 +19,12 @@ Every server change must compile the full `gamemodes/GM.pwn` with Pawn 3.10.10 a
 
 Project warnings are treated as defects. Third-party include warnings may only be accepted when their origin/reason is documented.
 
+### CI platforms
+
+CI compiles the same gamemode on pinned `windows-2025` and `ubuntu-24.04` runners. It uses `actions/checkout@v7` so checkout runs on a supported Node.js runtime instead of the deprecated Node.js 20 runtime used by checkout v4.
+
+The bundled `compiler/pawncc.exe` is a legacy x86 Pawn 3.10.10 executable linked against `MSVCR100.dll`. GitHub's Windows Server 2025 runner does not guarantee that Visual C++ 2010 runtime, so the Windows job installs/verifies `vcredist2010` before compilation. The Linux job uses the bundled x86-64 `compiler/pawncc`. Both jobs delete any old `GM.amx` before compiling and then verify that a fresh AMX was produced.
+
 ## Documentation gate
 
 Every server change must also change this wiki in the same task:

@@ -4,6 +4,15 @@ This page is the documentation synchronization ledger for server commits. Every 
 
 ## 2026-10-08
 
+### `fix(ci): restore Windows Pawn compilation`
+
+- Diagnosed the Windows CI failure as the legacy x86 `pawncc.exe` dependency on `MSVCR100.dll` rather than a Pawn source compilation error.
+- Added an explicit Visual C++ 2010 SP1 runtime bootstrap/verification to the Windows job.
+- Updated checkout to `actions/checkout@v7` to remove the deprecated Node.js 20 action runtime warning.
+- Pinned CI to `windows-2025` and `ubuntu-24.04` instead of moving `*-latest` aliases.
+- Both platform jobs now delete stale `GM.amx` output before compiling and verify that a fresh artifact is generated.
+
+
 ### `fix(matches): restore Pawn 3.10.10 compatibility`
 
 - Tagged the runtime `mState` field with `E_MATCH_STATE`.
