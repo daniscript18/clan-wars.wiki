@@ -1,43 +1,21 @@
-## `/createworld`
-* Admin: **Líder**
-* Alias: `"crearmundo"`
-* Uso: `/createworld`
-* Descripción: Crea un nuevo mundo en el servidor
-* Extra: No pide confirmación
+# Commands
 
-## `/deleteworld`
-* Admin: **Líder**
-* Alias: `"borrarmundo"`
-* Uso: `/deleteworld [worldId]`
-  * `worldId`: La ID del mundo, puedes verla en la base de datos o en la lista de mundos
-* Descripción: Elimina un mundo del servidor especificando su Id
-* Extra: Sacará a todos los que estén dentro del mundo
+## Players
 
-## `/world`
-* Admin: **Líder**
-* Alias: `"mundo", "worldconfig", "mundoconfiguracion", "mundoconfiguración"`
-* Uso: `/world (worldId)`
-  * `worldId`: La ID del mundo, puedes verla en la base de datos o en la lista de mundos
-* Descripción: Abre la configuración del mundo
-* Extra: Si no se especifica la Id del mundo se abrirá la configuración del mundo donde está el admin
+- `/worlds` — list available worlds.
+- `/world <database id>` — enter a world.
+- `/teams` — open team selection.
+- `/ready` — toggle ready state while the world is waiting.
+- `/score` — show the current ready/score summary.
+- `/leave` — leave the current world when no active match locks the player.
+- `/account` — show account statistics.
+- `/help` — show the basic command reference.
 
-## `/setadmin`
-* Admin: **Líder**
-* Alias: `"daradmin"`
-* Uso: `/setadmin [playerid/name] [adminLevel (0 - 4)]`
-  * `playerid`: Id del jugador conectado
-  * `name`: Nombre del jugador conectado
-  * `adminLevel`: Nivel administrativo a dar _(mínimo 0 y máximo 4)_
-* Descripción: Asciende o degrada el nivel administrativo de un jugador conectado
-* Extra: Si eres admin rcon entonces podrás usarlo así tu nivel administrativo sea 0
+## Administration
 
-## `/setadmindb`
-* Admin: **Líder**
-* Alias: `"setadmindatabase", "daradmindb", "daradminbasededatos"`
-* Uso: `/setadmindb[id/name] [adminLevel (0 - 4)]`
-  * `id`: Id jugador en la base de datos
-  * `name`: Nombre del jugador desconectado
-  * `adminLevel`: Nivel administrativo a dar _(mínimo 0 y máximo 4)_
-* Descripción: Asciende o degrada el nivel administrativo de un jugador desconectado
-* Extra: Si eres admin rcon entonces podrás usarlo así tu nivel administrativo sea 0
-* Extra: El comando también se puede usar si el jugador está conectado
+- `/setadmin <player> <0-4>`
+- `/kick <player> [reason]`
+- `/ban <player> <minutes> [reason]`
+- `/mute <player> <minutes> [reason]`
+- `/unmute <player>`
+- `/cancelmatch [reason]` — cancel the active match in the administrator's current world.
